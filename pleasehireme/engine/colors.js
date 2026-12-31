@@ -30,18 +30,20 @@ export function hexToOklch(hex) {
     return { l: L, c: Math.hypot(A, B), h: (Math.atan2(B, A) * 180 / Math.PI + 360) % 360 };
 }
 
-// A node's palette, as CSS strings
+// A node's palette, as CSS strings (tuned for the dark theme).
+// Deeper levels get a bit softer so the top of the tree stays the loudest.
 export function palette(hue, depth) {
     const d = Math.max(0, depth);
-    const L = Math.min(0.48 + d * 0.06, 0.78);
-    const C = Math.max(0.15 - d * 0.018, 0.06);
+    const L = Math.max(0.74 - d * 0.035, 0.6);
+    const C = Math.max(0.14 - d * 0.015, 0.06);
     const h = ((hue % 360) + 360) % 360;
     return {
         hue: h,
-        line: `oklch(${L} ${C} ${h})`,                        // rails, borders, timeline strokes
-        text: `oklch(${Math.min(L, 0.45)} ${C} ${h})`,         // colored text that stays readable
-        tint: `oklch(${0.975 - d * 0.004} ${0.018 + d * 0.002} ${h})`, // box backgrounds
-        fill: `oklch(${Math.min(L + 0.25, 0.9)} ${C * 0.6} ${h})`,     // timeline bars
+        line: `oklch(${L} ${C} ${h})`,                             // rails, borders, timeline strokes
+        text: `oklch(${Math.min(L + 0.1, 0.86)} ${C * 0.8} ${h})`,  // colored text on dark
+        tint: `oklch(0.235 ${0.028 - d * 0.003} ${h})`,             // box backgrounds
+        fill: `oklch(0.4 ${C * 0.75} ${h})`,                        // timeline bars
+        barText: `oklch(0.93 ${C * 0.35} ${h})`,                    // text on timeline bars
     };
 }
 

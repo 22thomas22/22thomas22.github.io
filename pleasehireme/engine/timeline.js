@@ -105,7 +105,12 @@ export function createTimeline(container, { onJump }) {
 
         // today
         const tx = x(Date.now());
-        if (tx > pad && tx < W - pad) svgEl.append(svg("line", { x1: tx, x2: tx, y1: 0, y2: H - axisH + 4, class: "tl-today" }));
+        if (tx > pad && tx < W - pad) {
+            svgEl.append(svg("line", { x1: tx, x2: tx, y1: 0, y2: H - axisH + 4, class: "tl-today" }));
+            const t = svg("text", { x: tx - 3, y: H - 6, class: "tl-today-label", "text-anchor": "end" });
+            t.textContent = "today";
+            svgEl.append(t);
+        }
 
         for (const it of items) {
             const c = it.node.colors ?? it.node.parent?.colors;
@@ -123,7 +128,7 @@ export function createTimeline(container, { onJump }) {
             const label = nodeTitle(it.node);
             const fits = label.length * (big ? 7 : 6) + 8 < Wd;
             if (fits) {
-                const t = svg("text", { x: X + 4, y: Y + rowH / 2 + (big ? 4.5 : 3.8), class: "tl-bar-label", fill: c?.text ?? "#333" });
+                const t = svg("text", { x: X + 4, y: Y + rowH / 2 + (big ? 4.5 : 3.8), class: "tl-bar-label", fill: c?.barText ?? "#eee" });
                 t.textContent = label;
                 g.append(t);
             }

@@ -23,8 +23,8 @@ function render(value) {
     const g = String(value).trim().toUpperCase();
     const s = lookup(g);
     const style = s.hue === null
-        ? { background: "oklch(0.95 0 0)", color: "oklch(0.45 0 0)", borderColor: "oklch(0.8 0 0)" }
-        : { background: `oklch(0.93 0.07 ${s.hue})`, color: `oklch(0.38 0.12 ${s.hue})`, borderColor: `oklch(0.72 0.12 ${s.hue})` };
+        ? { background: "oklch(0.3 0 0)", color: "oklch(0.78 0 0)", borderColor: "oklch(0.45 0 0)" }
+        : { background: `oklch(0.32 0.07 ${s.hue})`, color: `oklch(0.9 0.1 ${s.hue})`, borderColor: `oklch(0.6 0.13 ${s.hue})` };
     return h("span", { class: "t-grade", style, title: s.meaning }, g);
 }
 

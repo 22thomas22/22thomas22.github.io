@@ -8,6 +8,8 @@ import { assignColors } from "./colors.js";
 import { renderSection, configureRender, nodeEls } from "./render.js";
 import { createTimeline } from "./timeline.js";
 import { h } from "./dom.js";
+import { getType } from "../types/index.js";
+import { startGears } from "./gears.js";
 
 const params = new URLSearchParams(location.search);
 const DRAFTS = params.has("drafts"); // ?drafts shows empty fields so you can see what to fill in
@@ -28,7 +30,7 @@ async function start() {
     const root = buildTree(preprocess(data), meta);
     assignColors(root);
 
-    renderHeader(meta);
+    renderHeader(meta, root);
 
     const filters = root.children.filter(f => f.children && (DRAFTS || hasContent(f)));
     const off = new Set(); // ids of filters / sub-filters turned off
@@ -146,14 +148,36 @@ async function start() {
     }).observe(tlBox);
 
     apply();
+
+    // ---- side gears, tinted by the section in the middle of the screen ----
+    const gears = startGears();
+    const inView = new Map();
+    const io = new IntersectionObserver(entries => {
+        for (const e of entries) inView.set(e.target, e.isIntersecting);
+        const current = filters.find(f => inView.get(document.getElementById("f-" + f.id)));
+        gears.setColor(current ? current.colors.line : null);
+    }, { rootMargin: "-45% 0px -45% 0px" });
+    for (const f of filters) io.observe(document.getElementById("f-" + f.id));
 }
 
-function renderHeader(meta) {
+function renderHeader(meta, root) {
     if (meta.TITLE) {
         document.title = meta.TITLE;
         document.getElementById("site-title").textContent = meta.TITLE;
     }
     if (meta.SUBTITLE) document.getElementById("site-subtitle").textContent = meta.SUBTITLE;
+
+    // your email and phone go in the header, so an employer never has to dig.
+    // Ones under a "Contact" heading win, so a manager's number listed under
+    // a job never ends up here.
+    const contact = document.getElementById("site-contact");
+    const underContact = n => { for (let p = n.parent; p; p = p.parent) if (/contact/i.test(p.key)) return true; return false; };
+    for (const type of ["EMAIL", "PHONE"]) {
+        const all = [];
+        walk(root, n => { if (!n.children && n.type === type && n.value) all.push(n); });
+        const found = all.find(underContact) ?? all[0];
+        if (found) contact.append(getType(type).render(found.value, {}));
+    }
 }
 
 start();

@@ -23,6 +23,7 @@ engine/colors.js      gives every node a color (OKLCH, golden-angle hues)
 engine/render.js      draws the dropdowns, rails, boxes and the detailed view
 engine/text.js        {term} popouts, ^{term}, [links](url), AGE
 engine/timeline.js    the timeline: row packing, bundles, hover, jump
+engine/gears.js       the meshing gears in the side margins
 engine/main.js        loads everything and wires up filters and the dock
 types/                one file per data type
 css/site.css          all the styling
@@ -41,7 +42,9 @@ A filter's hue comes from its `METADATA.color.main` if set, otherwise it is pick
 automatically. Children fan out around their parent's hue and get lighter with depth.
 Tweak the numbers in `palette()` and `colorChildren()` in `engine/colors.js`.
 
-## Reserved for later
+## Gears
 
-`.margin-art.left` / `.margin-art.right` in `index.html` are empty fixed layers in the
-side margins, ready for the gear/mineshaft art.
+`engine/gears.js` fills the side margins (screens wider than ~1160px) with a chain of
+meshing gears that turn at the right ratios as you scroll and take the color of the
+section in the middle of the screen. Knobs at the top of the file: `MODULE` (tooth
+size), `PARALLAX`, `TURN`. Turned off for people who set "reduce motion".
