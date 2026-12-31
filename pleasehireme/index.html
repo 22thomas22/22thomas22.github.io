@@ -2,13 +2,43 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="../style.css">
-    <script type="module" src="timelineCode/mainManager.js"></script>
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thomas Crawford</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script type="module" src="engine/main.js"></script>
 </head>
 <body>
-    <section id="filterToggle"></section>
-    <svg id = "timeline"></svg>
-    <section id="paragraphs"></section>
+    <!-- side margins: reserved for the gear/mineshaft art later -->
+    <div class="margin-art left" aria-hidden="true"></div>
+    <div class="margin-art right" aria-hidden="true"></div>
+
+    <div class="page">
+        <header class="site-header">
+            <h1 id="site-title">Thomas Crawford</h1>
+            <p id="site-subtitle"></p>
+        </header>
+
+        <nav id="dock" class="dock" aria-label="Filters and timeline">
+            <div class="dock-bar">
+                <div id="filters" class="filters"></div>
+                <div class="dock-tools">
+                    <button id="dock-full" class="tool" type="button" title="Full-screen timeline" aria-label="Full-screen timeline">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </button>
+                    <button id="dock-hide" class="tool" type="button" title="Hide filters and timeline" aria-label="Hide filters and timeline" aria-expanded="true">
+                        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="subfilters" class="subfilters" hidden></div>
+            <div id="timeline" class="timeline"></div>
+        </nav>
+
+        <main id="sections"></main>
+
+        <footer class="site-footer">
+            Everything on this page is generated from one file: <a href="data/data.json">data.json</a>.
+        </footer>
+    </div>
 </body>
 </html>

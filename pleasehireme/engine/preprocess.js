@@ -42,7 +42,8 @@ function parseComposite(rawKey) {
 function splitCompositeValue(rawKey, fields) {
     const values = rawKey.split(",").map(s => s.trim());
     const out = {};
-    fields.forEach((f, i) => { out[f.name] = values[i]; });
+    // keep the type on the key ("start:START") so later passes treat it like any other typed field
+    fields.forEach((f, i) => { out[f.type ? `${f.name}:${f.type}` : f.name] = values[i]; });
     return out;
 }
 
@@ -192,7 +193,9 @@ function preprocess(data, format = {}) {
 
         const value = preprocess(data[key], childFormat);
 
-        if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+        // arrays get these too (as plain properties), so a date-range key like
+        // "8/21/24,1/13/25" holding a list of classes still knows its start/end
+        if (value !== null && typeof value === "object") {
             if (alias) value.ALIAS = alias;
             if (flags.length) value.FLAGS = flags;
             if (composedFields) Object.assign(value, composedFields);

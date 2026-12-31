@@ -29,3 +29,27 @@ Reserved words (in ALL CAPS)
         COLOR2
  Information
     AGE
+Page settings (top-level METADATA, next to FORMAT)
+    "TITLE": shown as the page heading and browser tab
+    "SUBTITLE": the line under it
+
+What the engine does with the data
+    - Every top-level key is a filter button. Its children get "More filters" buttons.
+    - Anything with a START (or DATE) goes on the timeline. A dated thing whose
+      children are UNITs is a bundle: hovering its bar lists them.
+    - UNITs are drawn as boxes. Click inside an open box for the detailed view.
+    - Keys starting with "+" and non-MAIN keys inside DESCRIPTION are terms:
+      not shown on their own, only through {X} or ^{X}.
+    - AGE inside text becomes the years since the nearest "born" term.
+    - "[label](url)" inside any text becomes a link.
+    - Add ?drafts to the page URL to see empty fields, so you can tell what to fill in.
+
+Types the engine draws (key:TYPE, or the bare word as the key)
+    DATE / START / END   8/21/24, 8/21/2024, 2024-08-21, PRESENT, FUTURE
+    GRADE                rounded badge colored by letter (scale in types/grade.js)
+    PHONE                icon + (979) 721-3520, tap to call
+    EMAIL                icon + address, click to email
+    LINK                 [label](url) or a bare url, with the site's icon
+    LOCATION             pin; hover for a small map, click for a big one
+    COLOR                swatch
+    anything else        plain text with {term} popouts
